@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.42.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.41.0...v0.42.0) (2026-12-04)
+
+
+### Features
+
+* **deps:** bump github.com/aws/aws-sdk-go-v2/service/ecr ([#345](https://github.com/matzegebbe/k8s-copycat/issues/345)) ([b44f33c](https://github.com/matzegebbe/k8s-copycat/commit/b44f33cd6c2be7d342693a811151269ffeca38cf))
+* **deps:** bump github.com/aws/aws-sdk-go-v2/service/ecr ([#351](https://github.com/matzegebbe/k8s-copycat/issues/351)) ([e85a7c0](https://github.com/matzegebbe/k8s-copycat/commit/e85a7c0837df298a130e36f699609909d4af731c))
+* **deps:** bump the go-patch group with 3 updates ([#344](https://github.com/matzegebbe/k8s-copycat/issues/344)) ([856caa9](https://github.com/matzegebbe/k8s-copycat/commit/856caa9b5f1d807315867f8e95e72a18473024bc))
+* **deps:** bump the go-patch group with 3 updates ([#349](https://github.com/matzegebbe/k8s-copycat/issues/349)) ([9022026](https://github.com/matzegebbe/k8s-copycat/commit/9022026242c0c17d1f1a95809dd8fc596a30ed5a))
+* **deps:** bump the go-patch group with 5 updates ([#348](https://github.com/matzegebbe/k8s-copycat/issues/348)) ([6cdc539](https://github.com/matzegebbe/k8s-copycat/commit/6cdc539cf3508d3cf08bc298ba62baed5217d3da))
+* **deps:** bump the go-patch group with 8 updates ([#347](https://github.com/matzegebbe/k8s-copycat/issues/347)) ([e1918c6](https://github.com/matzegebbe/k8s-copycat/commit/e1918c6b7a46917844be83cb10de81d0602e35b7))
+
 ## [0.41.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.40.0...v0.41.0) (2026-11-20)
 
 
