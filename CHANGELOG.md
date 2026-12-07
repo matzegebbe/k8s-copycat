@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.43.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.42.0...v0.43.0) (2026-12-07)
+
+
+### Features
+
+* **deps:** bump alpine from 3.24 to 3.25 ([#352](https://github.com/matzegebbe/k8s-copycat/issues/352)) ([0b70169](https://github.com/matzegebbe/k8s-copycat/commit/0b701693ec208dbabf9a27f1348d9d1d6221cb5b))
+
 ## [0.42.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.41.0...v0.42.0) (2026-12-04)
 
 
