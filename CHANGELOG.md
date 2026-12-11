@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.44.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.43.0...v0.44.0) (2026-12-11)
+
+
+### Features
+
+* **deps:** bump the go-patch group with 3 updates ([#355](https://github.com/matzegebbe/k8s-copycat/issues/355)) ([5b2596e](https://github.com/matzegebbe/k8s-copycat/commit/5b2596e9b6e1f16cc46a246d0b25dbeb8ddb190d))
+
 ## [0.43.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.42.0...v0.43.0) (2026-12-07)
 
 
