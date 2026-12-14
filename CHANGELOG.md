@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.44.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.43.0...v0.44.0) (2026-12-14)
+
+
+### Features
+
+* **deps:** bump github.com/aws/aws-sdk-go-v2/service/ecr ([#359](https://github.com/matzegebbe/k8s-copycat/issues/359)) ([e236ee8](https://github.com/matzegebbe/k8s-copycat/commit/e236ee82f75fdf23a46be3d9a746c6848a95207c))
+* **deps:** bump github.com/klauspost/compress from 1.20.1 to 1.20.2 ([#357](https://github.com/matzegebbe/k8s-copycat/issues/357)) ([09bf805](https://github.com/matzegebbe/k8s-copycat/commit/09bf8056fb3ed0add1721514135ecf41d03be836))
+* **deps:** bump the go-patch group with 3 updates ([#355](https://github.com/matzegebbe/k8s-copycat/issues/355)) ([5b2596e](https://github.com/matzegebbe/k8s-copycat/commit/5b2596e9b6e1f16cc46a246d0b25dbeb8ddb190d))
+* **deps:** bump the go-patch group with 7 updates ([#358](https://github.com/matzegebbe/k8s-copycat/issues/358)) ([52456e2](https://github.com/matzegebbe/k8s-copycat/commit/52456e296b7b37b8a0e12152a6f510d694b5118d))
+
 ## [0.43.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.42.0...v0.43.0) (2026-12-07)
 
 
