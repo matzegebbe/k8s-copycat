@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/go-containerregistry/pkg/name"
 	corev1 "k8s.io/api/core/v1"
 )
 
@@ -132,6 +133,9 @@ func TestNormalizeImageIDHandlesPrefixes(t *testing.T) {
 func TestCleanRepoNameTruncatesLongRepositories(t *testing.T) {
 	long := strings.Repeat("a", maxRepoNameLength+42)
 	cleaned := CleanRepoName(long)
+	if _, err := name.NewTag("registry.example.com/" + cleaned + ":latest"); err != nil {
+		t.Fatalf("invalid target repository: %v", err)
+	}
 	if len(cleaned) > maxRepoNameLength {
 		t.Fatalf("expected length <= %d, got %d", maxRepoNameLength, len(cleaned))
 	}

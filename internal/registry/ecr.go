@@ -114,17 +114,20 @@ func (c *ecrClient) BasicAuth(ctx context.Context) (username, password string, e
 		log.Error(noDataErr, "received empty authorization data")
 		return "", "", noDataErr
 	}
-	tok := out.AuthorizationData[0].AuthorizationToken
-	dec, err := base64.StdEncoding.DecodeString(*tok)
+	return decodeECRToken(out.AuthorizationData[0].AuthorizationToken)
+}
+
+func decodeECRToken(token *string) (string, string, error) {
+	if token == nil {
+		return "", "", errors.New("missing ECR authorization token")
+	}
+	decoded, err := base64.StdEncoding.DecodeString(*token)
 	if err != nil {
-		log.Error(err, "failed to decode authorization token")
-		return "", "", err
+		return "", "", fmt.Errorf("decode ECR authorization token: %w", err)
 	}
-	parts := strings.SplitN(string(dec), ":", 2)
-	if len(parts) != 2 {
-		unexpectedErr := fmt.Errorf("unexpected token")
-		log.Error(unexpectedErr, "authorization token in unexpected format")
-		return "", "", unexpectedErr
+	user, password, ok := strings.Cut(string(decoded), ":")
+	if !ok || user == "" || password == "" {
+		return "", "", errors.New("invalid ECR authorization token format")
 	}
-	return parts[0], parts[1], nil
+	return user, password, nil
 }

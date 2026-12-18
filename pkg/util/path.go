@@ -48,7 +48,7 @@ func NewRepoPathTransformer(mappings []PathMapping) func(string) string {
 			if remainder, ok := strings.CutPrefix(p, m.From); ok {
 				p = remainder
 				if m.To != "" {
-					p = strings.TrimSuffix(m.To, "/") + "/" + p
+					p = strings.TrimRight(m.To, "/") + "/" + strings.TrimLeft(remainder, "/")
 				}
 				break
 			}
