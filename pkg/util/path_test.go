@@ -16,3 +16,14 @@ func TestNewRepoPathTransformer(t *testing.T) {
 		t.Fatalf("regex mapping failed: got %q", got)
 	}
 }
+
+func TestPrefixMappingJoinsPathOnce(t *testing.T) {
+	for _, from := range []string{"old", "old/"} {
+		for _, to := range []string{"new", "new/"} {
+			transform := NewRepoPathTransformer([]PathMapping{{From: from, To: to}})
+			if got := transform("old/team/repo"); got != "new/team/repo" {
+				t.Errorf("mapping %q to %q produced %q", from, to, got)
+			}
+		}
+	}
+}

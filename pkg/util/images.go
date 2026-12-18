@@ -94,7 +94,8 @@ func normalizeImageID(id string) string {
 	return strings.TrimSpace(id)
 }
 
-const maxRepoNameLength = 256
+// go-containerregistry accepts repository paths of at most 255 characters.
+const maxRepoNameLength = 255
 
 var repoAllowed = regexp.MustCompile(`[^a-z0-9_/.-]`)
 
@@ -106,26 +107,7 @@ func CleanRepoName(path string) string {
 		hash := ShortDigest(p)
 		// Leave room for the hash suffix to preserve uniqueness.
 		keep := maxRepoNameLength - len(hash) - 1
-		if keep < 0 {
-			keep = 0
-		}
-		if keep > len(p) {
-			keep = len(p)
-		}
-		trimmed := strings.TrimRight(p[:keep], "-/.")
-		if trimmed == "" {
-			p = hash
-		} else {
-			p = trimmed + "-" + hash
-		}
-		p = strings.Trim(p, "-/.")
-		if len(p) > maxRepoNameLength {
-			if len(hash) >= maxRepoNameLength {
-				p = strings.Trim(hash[:maxRepoNameLength], "-/.")
-			} else {
-				p = strings.Trim(p[:maxRepoNameLength], "-/.")
-			}
-		}
+		p = strings.TrimRight(p[:keep], "-/.") + "-" + hash
 	}
 	if p == "" {
 		p = "library/unknown"

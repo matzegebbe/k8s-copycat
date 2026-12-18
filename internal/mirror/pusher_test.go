@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"reflect"
 	"regexp"
@@ -1174,5 +1175,43 @@ func TestIgnoreMissingPlatformLog(t *testing.T) {
 	}
 	if ignoreMissingPlatformLog("registry.gitlab.com/org/app:1.0.0", "linux/amd64", patterns) {
 		t.Fatalf("did not expect ignore match for different platform")
+	}
+}
+
+func TestWithRetryStopsOnCancellation(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	p := &pusher{registryRetry: RetryConfig{Attempts: 3}}
+	calls := 0
+	err := p.withRetry(ctx, testr.New(t), "push", func() error {
+		calls++
+		cancel()
+		return context.DeadlineExceeded
+	})
+	if !errors.Is(err, context.Canceled) || calls != 1 {
+		t.Fatalf("got %d calls and %v, want one call and cancellation", calls, err)
+	}
+}
+
+func TestDockerHubLibraryExclusion(t *testing.T) {
+	p := &pusher{excludedRegistries: []string{"docker.io/library/nginx"}}
+	for _, src := range []string{"nginx", "docker.io/nginx:latest", "index.docker.io/nginx", "library/nginx"} {
+		if _, ok := p.matchExcludedRegistry(src); !ok {
+			t.Errorf("expected %q to match library exclusion", src)
+		}
+	}
+}
+
+func TestLocalhostRegistryExclusion(t *testing.T) {
+	p := &pusher{excludedRegistries: []string{"docker.io", "localhost"}}
+	if prefix, ok := p.matchExcludedRegistry("localhost/app:latest"); !ok || prefix != "localhost" {
+		t.Fatalf("localhost matched %q", prefix)
+	}
+}
+
+func TestRetryNetworkReset(t *testing.T) {
+	err := &net.OpError{Op: "write", Net: "tcp", Err: errors.New("connection reset by peer")}
+	if !isRetryableRegistryError(err) {
+		t.Fatal("expected a connection reset during a push to be retryable")
 	}
 }

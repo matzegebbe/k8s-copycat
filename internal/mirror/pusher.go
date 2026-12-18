@@ -1073,17 +1073,15 @@ func (p *pusher) operationContext(ctx context.Context) (context.Context, context
 }
 
 func (p *pusher) withRetry(ctx context.Context, log logr.Logger, operation string, fn func() error) error {
-	attempts := p.registryRetry.Attempts
-	if attempts <= 0 {
-		attempts = 1
-	}
-	backoff := p.registryRetry.Backoff
-	if backoff < 0 {
-		backoff = 0
-	}
+	attempts := max(1, p.registryRetry.Attempts)
+	backoff := max(0, p.registryRetry.Backoff)
 
 	var err error
-	for attempt := 1; attempt <= attempts; attempt++ {
+	for i := range attempts {
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return ctxErr
+		}
+		attempt := i + 1
 		err = fn()
 		if err == nil {
 			return nil
@@ -1137,8 +1135,8 @@ func isRetryableRegistryError(err error) bool {
 		}
 	}
 
-	if netErr, ok := errors.AsType[net.Error](err); ok {
-		return netErr.Timeout()
+	if netErr, ok := errors.AsType[net.Error](err); ok && netErr.Timeout() {
+		return true
 	}
 
 	msg := strings.ToLower(err.Error())
@@ -1698,16 +1696,12 @@ func normalizeImageReference(val string) string {
 	if remainder, ok := strings.CutPrefix(trimmed, "index.docker.io/"); ok {
 		trimmed = "docker.io/" + remainder
 	}
-	// Bare image references (no registry prefix) are Docker Hub images.
-	// Detect by checking whether the first path component contains a dot or colon.
-	if firstComponent, _, ok := strings.Cut(trimmed, "/"); !ok {
-		// Single-name image like "nginx:latest" → "docker.io/library/nginx:latest"
-		trimmed = "docker.io/library/" + trimmed
-	} else {
-		if !strings.ContainsAny(firstComponent, ".:") {
-			// e.g. "library/nginx" or "myuser/nginx" → "docker.io/..."
-			trimmed = "docker.io/" + trimmed
-		}
+	first, _, hasPath := strings.Cut(trimmed, "/")
+	if !hasPath {
+		return "docker.io/library/" + trimmed
+	}
+	if first != "localhost" && !strings.ContainsAny(first, ".:") {
+		return "docker.io/" + trimmed
 	}
 	return trimmed
 }
@@ -1735,8 +1729,13 @@ func (p *pusher) matchExcludedRegistry(src string) (string, bool) {
 	if normalized == "" {
 		return "", false
 	}
+	// Keep explicit Docker Hub prefixes working alongside the implicit library namespace.
+	canonical := ""
+	if repo, ok := strings.CutPrefix(normalized, "docker.io/"); ok && !strings.Contains(repo, "/") {
+		canonical = "docker.io/library/" + repo
+	}
 	for _, prefix := range p.excludedRegistries {
-		if hasBoundaryPrefix(normalized, prefix) {
+		if hasBoundaryPrefix(normalized, prefix) || (canonical != "" && hasBoundaryPrefix(canonical, prefix)) {
 			return prefix, true
 		}
 	}
