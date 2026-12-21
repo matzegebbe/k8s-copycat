@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.45.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.44.0...v0.45.0) (2026-12-21)
+
+
+### Features
+
+* **deps:** bump the go-minor group across 1 directory with 3 updates ([#365](https://github.com/matzegebbe/k8s-copycat/issues/365)) ([47a8912](https://github.com/matzegebbe/k8s-copycat/commit/47a89129a3d966164735c11c4f7a02b21b470b22))
+* **deps:** bump the go-minor group with 5 updates ([#360](https://github.com/matzegebbe/k8s-copycat/issues/360)) ([74a1106](https://github.com/matzegebbe/k8s-copycat/commit/74a11065787e7c93152f7060d2fbf0fc8f3e95d0))
+* **deps:** bump the go-patch group with 4 updates ([#363](https://github.com/matzegebbe/k8s-copycat/issues/363)) ([8c0e221](https://github.com/matzegebbe/k8s-copycat/commit/8c0e221978d844a9d4db70d956972bea76e03846))
+
+
+### Bug Fixes
+
+* correct registry retries, exclusions and repository paths ([#362](https://github.com/matzegebbe/k8s-copycat/issues/362)) ([3d66d34](https://github.com/matzegebbe/k8s-copycat/commit/3d66d3423581f7695b6d54ba3da970231bef6928))
+
 ## [0.44.0](https://github.com/matzegebbe/k8s-copycat/compare/v0.43.0...v0.44.0) (2026-12-14)
 
 
