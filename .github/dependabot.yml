@@ -24,6 +24,11 @@ updates:
     commit-message:
       prefix: "feat"
       include: "scope"
+    ignore:
+      # Tagged v0.25 patches use structured-merge-diff/v6. Keep the v7
+      # snapshot for Kubernetes v0.38 until controller-runtime v0.26.
+      - dependency-name: "sigs.k8s.io/controller-runtime"
+        versions: [">= 0.25.1, < 0.26.0"]
     groups:
       go-patch:
         applies-to: version-updates
